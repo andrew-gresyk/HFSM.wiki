@@ -129,7 +129,15 @@ It follows that, any point in time, an active FSM has:
 
 ### More sub-states
 
-The following 3 sub-states follow similar pattern, they all form a 'cycle': Red -> Yellow -> Green -> Yellow -> Red
+The following 3 sub-states follow similar pattern, they all form a 'cycle':
+
+- Red
+  - Yellow
+    - Green
+  - Yellow
+- Red
+
+etc.
 
 ```cpp
     // forward declared for transition()
