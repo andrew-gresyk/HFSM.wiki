@@ -1,6 +1,6 @@
 ## Documentation
 
-- [Tutorial](../Tutorial)
+- [Tutorial](../wiki/Tutorial)
 
 ### Design
 
