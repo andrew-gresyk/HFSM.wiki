@@ -4,6 +4,7 @@
 
 ### Design
 
+- [Core Principles](../wiki/Core-Design-Principles)
 - Another FSM lib?
 - NoUML compliance
 - Proactive vs. reactive approach
