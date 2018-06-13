@@ -2,7 +2,7 @@
 
 Code: [basic streetlight example](../blob/master/examples/basic_streetlight/main.cpp)
 
-## Includes
+### Includes
 
 HFSM and STD's iostream.
 
@@ -11,6 +11,8 @@ HFSM and STD's iostream.
 
 #include <iostream>
 ```
+
+### Context
 
 `Context` is a data container for storing internal state variables, as well as data to be shared with the external code to FSM.
 In this case, it holds a single `unsigned` cycle counter:
@@ -21,6 +23,8 @@ struct Context {
     unsigned cycleCount;
 };
 ```
+
+### `M::` namespace
 
 `hfsm::Machine<TContext>` is a 'templatized namespace', where all the useful HFSM classes live:
 
@@ -36,14 +40,19 @@ For convenience, typedef it to somehting short, e.g. `M`:
 using M = hfsm::Machine<Context>;
 ```
 
-State transitions take target state type as a template parameter (`FSM.changeTo<TargetState>()`), therefore target states need to be forward declared before the transition:
+### State transitions
+
+State transitions are template functions, accepting target state type as a template parameter, e.g.: `FSM.changeTo<TState>()`
+Because of this, target states need to be forward declared before the transition:
 
 ```cpp
 // forward declared for Red::transition()
 struct Off;
 ```
 
-`On` is the 'head' state of the composite region, declared below:
+### Head states
+
+`On` is the 'head' state of the composite region declared below:
 
 ```cpp
 // top-level region in the hierarchy
@@ -52,7 +61,9 @@ struct On
 {
 ```
 
-All state methods (including `enter()` below) take at least the reference to `Context`:
+### State methods
+
+All state methods (including `enter()` below) have at least one argument, the reference to `Context`:
 
 ```cpp
     // called on state entry
@@ -61,6 +72,8 @@ All state methods (including `enter()` below) take at least the reference to `Co
         std::cout << "On" << std::endl;
     }
 ```
+
+### Sub-states within a region
 
 It is often convenient to define sub-states within their regions, so that the code organization reflects FSM structure:
 
@@ -79,6 +92,8 @@ It is often convenient to define sub-states within their regions, so that the co
         }
 ```
 
+### State transitions
+
 `transition()` method provides API for a state to request transitions:
 
 - state is free to not request any transitions
@@ -86,15 +101,17 @@ It is often convenient to define sub-states within their regions, so that the co
 - or multiple transitions
 
 Transitions aren't processed immediately, instead they are recorded, and processed at the end of the state machine's `update()` call.
-There are no limitations for target states, it is possible to initiate a transition to any state in the hierarchy.
+There are no limitations for target states, it is possible to initiate a transition to any state within the hierarchy.
+
+### Active state chain
 
 If the target state is a region, then upon its activation, the initial sub-state will also be activated, recursively until the last leaf state in the chain.
 Additionally, activating a region will also cause all of its parent regions to be activated, also recursively.
 
-At any point in time, an active FSM has:
+It follows that, any point in time, an active FSM has:
 
-- active root (implicitly)
-- for any active region (including root, since it is a 'special' region):
+- (implicitly) active root
+- for any active region (including root, since it is treated as a 'special' region):
   - a single active sub-state (for 'composite' regions)
   - all active sub-states (for 'orthogonal' regions)
 
@@ -108,7 +125,13 @@ At any point in time, an active FSM has:
                 control.changeTo<YellowDownwards>();
         }
     };
+```
 
+### More sub-states
+
+The following 3 sub-states follow similar pattern, they all form a 'cycle': Red -> Yellow -> Green -> Yellow -> Red
+
+```cpp
     // forward declared for transition()
     struct Green;
 
@@ -148,7 +171,14 @@ At any point in time, an active FSM has:
         }
     };
 };
+```
 
+### Arbitrary hierarchy
+
+HFSM allows arbitrary shape of the state hierarchy graph.
+In this case, `Off` state is another top-level state without any sub-states of its own:
+
+```cpp
 // another top-level state
 struct Off
     : M::Base
@@ -157,11 +187,17 @@ struct Off
         std::cout << "Off" << std::endl;
     }
 };
+```
 
+### Driver code
+
+```cpp
 int main() {
     // shared data storage instance
     Context context;
 ```
+
+### Roots
 
 There are 4 root variants:
 
@@ -182,6 +218,8 @@ There are 4 root variants:
     M::PeerRoot<
         // sub-machine ..
 ```
+
+### Regions
 
 Similar to roots, regions also come in 4 variations:
 
@@ -210,17 +248,23 @@ Below is the generic composite region with its head state `On`, initial sub-stat
     > machine(context);
 ```
 
+### Checking if state is active
+
 `Root::isActive<TState>()` method allows to check the activation status of a state:
 
 ```cpp
     while (machine.isActive<Off>() == false)
 ```
 
+### Core FSM update
+
 All state machine internal logic executes within `Root::update()` method:
 
 ```cpp
         machine.update();
 ```
+
+### Transitions from outside of an FSM
 
 It is also possible to initiate a transition from the outside of an FSM using `Root::changeTo<TState>()` method:
 
