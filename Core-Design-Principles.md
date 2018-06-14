@@ -35,9 +35,9 @@ And only those they need, but not more.
 - #### Template metaprogramming
 
 HFSM uses compile-time polymorphism, sacrificing compile times for run-time performance.
-Originally created for videogames, known to have strong frame time and budgets.
+Originally created for videogames, known to have strong frame time and budgets, performance and efficiency are of highest priority.
 
-This also opens the possibility for the compiler to inline more freely.
+The use of templates also opens the opportunity for the compiler to inline more freely.
 
 - #### Modern C++
 
