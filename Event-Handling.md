@@ -6,7 +6,9 @@ Even though [HFSM](..) does not rely on events for its basic operation (state tr
 
 In the context of video games, events can be used for:
 
-* Damage handling, optionally transitioning into 'dead' state.
+* Damage handling, eventually transitioning into 'dead' state when the damage taken exceeds 'health'.
+* Reactions to physics collision
+* AI reactions to the changed tactical situation
 
 ## Example code walkthrough
 
