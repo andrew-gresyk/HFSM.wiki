@@ -36,8 +36,6 @@ struct SecondaryEvent { int payload; };
 using TransitionEvent = char;
 ```
 
-### From event to transition
-
 `Reactive` is a top-level state, showcasing event reaction subsequently causing state transition:
 
 ```cpp
