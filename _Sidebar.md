@@ -4,7 +4,7 @@
 
 ### Design
 
-- [Core Principles](../wiki/Core-Design-Principles)
+- [Core principles](../wiki/Core-Design-Principles)
 - Another FSM lib?
 - NoUML compliance
 - Proactive vs. reactive approach
@@ -21,7 +21,7 @@
 - Active chain
 - Quering state activation status
 - Substitutions, aka State guards on steroids
-- Event handling
+- [Event handling](../wiki/Event-Handling)
 - State reuse with injections
 - Structure and activity report API
 - Assisted debugging with custom .natvis
