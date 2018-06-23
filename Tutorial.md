@@ -1,4 +1,8 @@
-# Example code walkthrough
+# Summary
+
+Implementation of a classic streetlight state machine using [HFSM](..)
+
+## Example code walkthrough
 
 Source code: [basic streetlight example](../blob/master/examples/basic_streetlight/main.cpp)
 
@@ -91,7 +95,7 @@ It is often convenient to define sub-states within their regions, so that the co
         }
 ```
 
-### State transitions
+### `transitions()` methods
 
 `transition()` method provides API for a state to request transitions:
 
