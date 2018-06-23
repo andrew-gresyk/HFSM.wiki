@@ -190,7 +190,7 @@ int main() {
 
 Output:
 
->```none
+>```console
 > sending PrimaryEvent:
 >   ConcreteHandler: reacting to PrimaryEvent
 >   TemplateHandler: reacting to TEvent
@@ -216,7 +216,7 @@ Output:
 
 Output:
 
->```terminal
+>```console
 > sending TransitionEvent:
 >   Reactive: reacting to TransitionEvent (aka 'char')
 >   TemplateHandler: reacting to TEvent
