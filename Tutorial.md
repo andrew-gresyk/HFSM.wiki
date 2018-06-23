@@ -1,6 +1,6 @@
-# Tutorial
+## Example code walkthrough
 
-Code: [basic streetlight example](../blob/master/examples/basic_streetlight/main.cpp)
+Source code: [basic streetlight example](../blob/master/examples/basic_streetlight/main.cpp)
 
 ### Includes
 
@@ -8,7 +8,6 @@ HFSM and STD's iostream.
 
 ```cpp
 #include <hfsm/machine_single.hpp>
-
 #include <iostream>
 ```
 
