@@ -163,25 +163,29 @@ int main() {
     > machine(context);
 ```
 
-Events will only be processed by the active states:
+Events will only be processed by the active states.
 
 ```cpp
     std::cout << "sending PrimaryEvent:\n";
     machine.react(PrimaryEvent{});
 ```
 
-.. will print:
+Output:
 
+>```none
 > sending PrimaryEvent:
 >   ConcreteHandler: reacting to PrimaryEvent
 >   TemplateHandler: reacting to TEvent
->   EnableIfHandler: reacting to a &lt;class event&gt;
+>   EnableIfHandler: reacting to a <class event>
 
 ```cpp
     std::cout << "\nsending SecondaryEvent:\n";
     machine.react(SecondaryEvent{});
 ```
 
+Output:
+
+>```none
 > sending SecondaryEvent:
 >   ConcreteHandler: reacting to SecondaryEvent
 >   TemplateHandler: reacting to TEvent
@@ -192,6 +196,9 @@ Events will only be processed by the active states:
     machine.react(TransitionEvent{});
 ```
 
+Output:
+
+>```none
 > sending TransitionEvent:
 >   Reactive: reacting to TransitionEvent (aka 'char')
 >   TemplateHandler: reacting to TEvent
