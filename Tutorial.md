@@ -1,4 +1,4 @@
-## Example code walkthrough
+# Example code walkthrough
 
 Source code: [basic streetlight example](../blob/master/examples/basic_streetlight/main.cpp)
 
