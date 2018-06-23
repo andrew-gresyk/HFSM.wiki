@@ -1,8 +1,7 @@
-## TL;DR
-
+# Summary
 Even though [HFSM](..) does not rely on events for its basic operation (state transitions are requested directly), they can be used to delegate the reaction to the changes in the environment to the currently active states.
 
-## Example use cases
+# Use cases
 
 In the context of video games, events can be used for:
 
@@ -10,7 +9,7 @@ In the context of video games, events can be used for:
 * Reactions to physics collision
 * AI reactions to the changed tactical situation
 
-## Example code walkthrough
+# Example code walkthrough
 
 Source code: [basic event example](../blob/master/examples/basic_event/main.cpp)
 
