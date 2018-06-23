@@ -1,4 +1,4 @@
-# Summary
+# Tutorial
 
 Implementation of a classic streetlight state machine using [HFSM](..)
 
