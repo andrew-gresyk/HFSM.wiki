@@ -51,7 +51,7 @@ struct Reactive
 
 ### Event handling API
 
-`react()` method, just line `transition()` receives `Control&` parameter, that provides an API for a state to initiate a transition:
+`react()` method, just line `transition()` receives `Control&` parameter, that provides an interface for a state to initiate a transition:
 
 ```cpp
     // handle a single event type - TransitionEvent
@@ -181,7 +181,7 @@ int main() {
 
 ### Passing events to state machine
 
-`hfsm::Machine<TContext>::Root::react(const TEvent&)` method is used to pass an event to all states currently active:
+`hfsm::Machine<TContext>::Root::react(const TEvent&)` method is used to pass an event to all active states in the state machine:
 
 ```cpp
     std::cout << "sending PrimaryEvent:\n";
