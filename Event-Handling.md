@@ -20,7 +20,8 @@ struct SecondaryEvent {};
 using TransitionEvent = char;
 ```
 
-```cppstruct Target;
+```cpp
+struct Target;
 
 struct Reactive
 	: M::Base
@@ -109,12 +110,16 @@ main() {
 		Target
 	> machine(context);
 
+	std::cout << "sending PrimaryEvent:\n";
 	machine.react(PrimaryEvent{});
 
+	std::cout << "\nsending SecondaryEvent:\n";
 	machine.react(SecondaryEvent{});
 
+	std::cout << "\nsending TransitionEvent (aka 'char'):\n";
 	machine.react(TransitionEvent{});
 
+	std::cout<< std::endl;
 	return 0;
 };
 ```
