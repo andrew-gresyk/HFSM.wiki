@@ -1,4 +1,16 @@
-Code: [basic event example](../blob/master/examples/basic_event/main.cpp)
+## TL;DR
+
+Even though [HFSM](..) does not rely on events for its basic operation (state transitions are requested directly), they can be used to delegate the reaction to the changes in the environment to the currently active states.
+
+## Example use cases
+
+In the context of video games, events can be used for:
+
+* Damage handling, optionally transitioning into 'dead' state.
+
+## Example code walkthrough
+
+Source code: [basic event example](../blob/master/examples/basic_event/main.cpp)
 
 ### [Includes](Tutorial#includes), [Context](Tutorial#context) and [`M::` typedef](Tutorial#m-namespace)
 
@@ -12,6 +24,8 @@ using M = hfsm::Machine<Context>;
 ```
 
 ### Event declarations
+
+The requirements for an event
 
 ```cpp
 struct PrimaryEvent {};
