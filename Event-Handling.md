@@ -203,7 +203,7 @@ Output:
 
 Output:
 
->```none
+>```console
 > sending SecondaryEvent:
 >   ConcreteHandler: reacting to SecondaryEvent
 >   TemplateHandler: reacting to TEvent
@@ -216,7 +216,7 @@ Output:
 
 Output:
 
->```none
+>```terminal
 > sending TransitionEvent:
 >   Reactive: reacting to TransitionEvent (aka 'char')
 >   TemplateHandler: reacting to TEvent
