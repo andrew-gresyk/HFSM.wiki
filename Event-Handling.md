@@ -36,7 +36,9 @@ struct SecondaryEvent { int payload; };
 using TransitionEvent = char;
 ```
 
-`Reactive` is a top-level class, showcasing event reaction subsequently causing state transition:
+### From event to transition
+
+`Reactive` is a top-level state, showcasing event reaction subsequently causing state transition:
 
 ```cpp
 // forward declared for Reactive::transition()
@@ -46,6 +48,8 @@ struct Reactive
     : M::Base
 {
 ```
+
+### Event handling API
 
 `react()` method, just line `transition()` receives `Control&` parameter, that provides an API for a state to initiate a transition:
 
@@ -61,6 +65,8 @@ struct Reactive
     using M::Base::react;
 ```
 
+### Opt-in event handling
+
 Since `react()` methods (just like all other state methods) are completely optional, it's ok for the `NonHandler` state to not provide any:
 
 ```cpp
@@ -70,6 +76,8 @@ Since `react()` methods (just like all other state methods) are completely optio
         // events are totally opt-in
     };
 ```
+
+### Catching specific events
 
 `ConcreteHandler` illustrates the first option for handling events - provide one ore more `react()` methods accepting concrete event types as their first argument:
 
@@ -88,10 +96,12 @@ Since `react()` methods (just like all other state methods) are completely optio
         }
 ```
 
-Whenever a state has at least one `react()` method, it **has** to cover all possible event types the entire state machine has to handle.
-This can be achieved either by
+### Complete event coverage
 
-* declaring empty `react()` methods for the remaining event types
+Whenever a state has at least one `react()` method, it **has** to cover all possible event types that ever get passed into the state machine.
+This can be achieved either by:
+
+* either declaring empty `react()` methods for the remaining event types
 * or bringing `M::Base::react()` method (which will do this for you) into the scope of the state:
 
 ```cpp
@@ -99,6 +109,8 @@ This can be achieved either by
         using M::Base::react;
     };
 ```
+
+### Catching all events
 
 `TemplateHandler` illustrates the second option for handling events - provide a templated `react()` method, which will 'catch' all possible events:
 
@@ -113,6 +125,8 @@ This can be achieved either by
         }
     };
 ```
+
+### Catching event groups
 
 As `EnableIfHandler` does, a state can also define multiple templated `react()` methods for different groups of types using `std::enable_if<>`.
 Like before, a state still has to cover all possible event types:
@@ -137,6 +151,8 @@ Like before, a state still has to cover all possible event types:
     };
 };
 ```
+
+### Remaining boilerplate
 
 `Target` is a trivial transition destination state:
 
@@ -163,7 +179,9 @@ int main() {
     > machine(context);
 ```
 
-Events will only be processed by the active states.
+### Passing events to state machine
+
+`hfsm::Machine<TContext>::Root::react(const TEvent&)` method is used to pass an event to all states currently active:
 
 ```cpp
     std::cout << "sending PrimaryEvent:\n";
@@ -189,7 +207,7 @@ Output:
 > sending SecondaryEvent:
 >   ConcreteHandler: reacting to SecondaryEvent
 >   TemplateHandler: reacting to TEvent
->   EnableIfHandler: reacting to a &lt;class event&gt;
+>   EnableIfHandler: reacting to a <class event>
 
 ```cpp
     std::cout << "\nsending TransitionEvent (aka 'char'):\n";
@@ -202,8 +220,10 @@ Output:
 > sending TransitionEvent:
 >   Reactive: reacting to TransitionEvent (aka 'char')
 >   TemplateHandler: reacting to TEvent
->   EnableIfHandler: reacting to a &lt;non-class event&gt;
+>   EnableIfHandler: reacting to a <non-class event>
 >     changed to Target
+
+### The end
 
 ```cpp
     std::cout<< std::endl;
