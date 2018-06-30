@@ -11,7 +11,7 @@
 - Gamedev requirements
 - Alternatives
 
-### In-Depth
+### Basic features
 
 - Context and M:: 'namespace'
 - Basic state methods
@@ -20,11 +20,14 @@
 - Transitions within hierarchy
 - Active chain
 - Quering state activation status
-- Substitutions, aka State guards on steroids
-- [Event handling](../wiki/Event-Handling)
-- State reuse with injections
 
-### Debug
+### Advanced features
+
+- Substitutions, aka State guards on steroids
+- State reuse with injections
+- [Event handling](../wiki/Event-Handling)
+
+### Debugging
 
 - Structure and activity report API
 - Assisted debugging with custom .natvis
