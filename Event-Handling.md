@@ -12,7 +12,7 @@ In the context of video games, events can be used for:
 
 ## Example code walkthrough
 
-Source code: [basic event example](../blob/master/examples/basic_event/main.cpp)
+Source code: [advanced event handling example](../blob/master/examples/advanced_event_handling/main.cpp)
 
 ### [Includes](Tutorial#includes), [Context](Tutorial#context) and [`M::` typedef](Tutorial#m-namespace)
 
