@@ -23,5 +23,9 @@
 - Substitutions, aka State guards on steroids
 - [Event handling](../wiki/Event-Handling)
 - State reuse with injections
+
+### Debug
+
 - Structure and activity report API
 - Assisted debugging with custom .natvis
+- [Logger interface](../wiki/Logger-Interface)
