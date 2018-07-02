@@ -19,7 +19,10 @@ namespace hfsm {
             react,
             leave,
         };
-        virtual void record(const char* state, const Method method) = 0;
+        virtual void record(const std::type_index& state,
+                            const char* const stateName,
+                            const Method method,
+                            const char* const methodName) = 0;
     };
 ```
 
@@ -251,3 +254,36 @@ The final output block illustrates FSM destruction sequence:
     return 0;
 }
 ```
+
+### Full log output
+
+>```console
+> --- ctor: ---
+> 
+> Top::enter()
+> Top::From::enter()
+> 
+> -- update: --
+> 
+> Top::update()
+> Top::transition()
+> Top::From::update()
+> Top::From::transition()
+> 
+> -- react: ---
+> 
+> Top::react()
+> Top::From::react()
+> Top::To::substitute()
+> Top::From::leave()
+> Top::To::enter()
+> 
+> -- detach: --
+> 
+> 
+> --- dtor: ---
+> 
+> Top::To::leave()
+> Top::leave()
+> 
+> --- done! ---
